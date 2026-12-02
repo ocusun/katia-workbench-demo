@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KATIA 초기 검증 및 근무조건 협의안 — Mobility Customization &amp; Mobility UX</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --obsidian: #0b1324;
+      --obsidian-soft: #13223d;
+      --gold: #c8a45d;
+      --gold-light: #e6c989;
+      --canvas: #f5f6f8;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "tnum";
+    }
+    body {
+      background-color: var(--canvas);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+    h1, h2, h3, h4 {
+      letter-spacing: -0.025em;
+      word-break: keep-all;
+    }
+    .gold-text { color: #b58d3d; }
+    .card-active {
+      border-color: var(--gold) !important;
+      box-shadow: 0 12px 30px rgba(11, 19, 36, 0.16), 0 0 0 2px rgba(200, 164, 93, 0.45) !important;
+    }
+    .tab-btn-active {
+      background-color: var(--obsidian) !important;
+      color: #ffffff !important;
+      border-color: var(--obsidian) !important;
+      box-shadow: 0 4px 14px rgba(11, 19, 36, 0.18) !important;
+    }
+    .luxury-card {
+      background: #ffffff;
+      border: 1px solid #e6e8ec;
+      box-shadow: 0 6px 28px rgba(15, 23, 42, 0.04);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-slate-900">
+
+  <!-- Sticky Glassmorphic Dark Executive Header -->
+  <header class="sticky top-0 z-40 bg-[#0b1324]/95 backdrop-blur-md border-b border-white/10 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center justify-center px-2.5 py-1 rounded border border-[#c8a45d]/60 bg-[#c8a45d]/15 text-[#e6c989] text-[11px] font-bold tracking-[0.16em] shrink-0">KATIA</span>
+        <span class="font-semibold text-white text-sm sm:text-[15px] tracking-tight truncate">초기 검증 및 근무조건 협의안</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-slate-300">
+        <a href="#comparison" class="px-3 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">1. 3개 협의안 비교</a>
+        <a href="#details" class="px-3 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">2. 안별 상세 실행계획</a>
+        <a href="#principles" class="px-3 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">3. 협의 기본원칙</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="blueprint.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#c8a45d]/50 bg-[#c8a45d]/15 hover:bg-[#c8a45d]/30 text-[#e6c989] text-xs font-semibold transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          <span>사업 청사진</span>
+        </a>
+        <button id="btn-print" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#c8a45d] hover:bg-[#d8b672] text-[#0b1324] text-xs font-bold transition cursor-pointer shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+          <span class="hidden sm:inline">인쇄 / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-11">
+
+    <!-- Executive Hero Section -->
+    <section class="space-y-6">
+      <div class="relative rounded-3xl overflow-hidden bg-[#0b1324] text-white p-7 sm:p-10 shadow-xl border border-slate-800">
+        <div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-[#c8a45d]/10 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 space-y-4 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#c8a45d]/40 bg-[#c8a45d]/10 text-[#e6c989] text-xs font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#c8a45d]"></span>
+            <span>이사장 보고용 · 직무 수행 및 근무조건 협의 모델</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            KATIA 조기 안착 및<br class="hidden sm:inline"> 유연 근무조건 3단계 협의안
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            협회의 초기 고정 인건비 부담을 최소화하면서 실무 성과와 사업 타당성을 즉각 검증하고, 
+            약정된 산출물 완성 즉시 정식 연봉 계약으로 전환하는 <strong class="text-[#e6c989] font-semibold">‘상호 신뢰 기반 윈-윈(Win-Win)’</strong> 제안입니다.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3 text-xs text-slate-300">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+              <svg class="w-4 h-4 text-[#c8a45d]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              급여 구간: 216만 원 ~ 400만 원
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+              <svg class="w-4 h-4 text-[#c8a45d]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              근무 형태: 주 3일 · 4일 탄력근무 및 주 5일 전일제
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+              <svg class="w-4 h-4 text-[#c8a45d]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              정식 전환: 1개월 · 2개월 · 3개월 후 조기 협상
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 3-Plan Comparison Grid -->
+    <section id="comparison" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-[#b58d3d] uppercase">Comparison Matrix</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0b1324] mt-0.5">3개 협의안 종합 비교</h2>
+        </div>
+        <p class="text-xs text-slate-500">카드를 클릭하면 아래 상세 실행계획과 산출물이 자동으로 전환됩니다.</p>
+      </div>
+
+      <!-- 3 Interactive Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- PLAN 1 CARD -->
+        <div id="card-plan1" onclick="switchPlan(1)" class="luxury-card rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:shadow-lg relative border-2 border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">1안 · 안전형</span>
+            <span class="text-[11px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded">리스크 최소화</span>
+          </div>
+          <div class="mb-4">
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#0b1324]">월 216<span class="text-base font-normal text-slate-500"> 만 원</span></div>
+            <p class="text-xs text-slate-500 mt-1">초기 인건비 부담 최저선 · 즉시 착수</p>
+          </div>
+          <div class="space-y-2.5 pt-3 border-t border-slate-100 text-xs text-slate-600">
+            <div class="flex justify-between">
+              <span class="text-slate-400">근무 형태</span>
+              <strong class="text-slate-800">주 3일 탄력근무</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">근무 시간</span>
+              <strong class="text-slate-800">주 24시간 (시차출퇴근)</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">검증 기간</span>
+              <strong class="text-emerald-700 font-bold">1개월 (초단기)</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">정식 계약 시점</span>
+              <strong class="text-[#b58d3d] font-bold">1개월 후 즉시 연봉협상</strong>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <p class="text-[11px] text-slate-500 line-clamp-2">협회 사업 실행 청사진 확정 및 1개월 내 가시적 성과 검증 후 즉시 정식 전환</p>
+          </div>
+        </div>
+
+        <!-- PLAN 2 CARD (RECOMMENDED) -->
+        <div id="card-plan2" onclick="switchPlan(2)" class="luxury-card rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:shadow-lg relative border-2 card-active bg-gradient-to-b from-amber-50/40 to-white">
+          <div class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-[#c8a45d] text-[#0b1324] text-[10px] font-extrabold tracking-wide uppercase shadow-sm">
+            추천 · Optimal
+          </div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#0b1324] text-white">2안 · 균형성장</span>
+            <span class="text-[11px] text-[#b58d3d] font-semibold bg-amber-50 px-2 py-0.5 rounded">최적 밸런스</span>
+          </div>
+          <div class="mb-4">
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#0b1324]">월 300<span class="text-base font-normal text-slate-500"> 만 원</span></div>
+            <p class="text-xs text-slate-500 mt-1">투입 공수와 예산의 최적 조화 · 가속 궤도</p>
+          </div>
+          <div class="space-y-2.5 pt-3 border-t border-slate-100 text-xs text-slate-600">
+            <div class="flex justify-between">
+              <span class="text-slate-400">근무 형태</span>
+              <strong class="text-slate-800">주 4일 탄력근무</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">근무 시간</span>
+              <strong class="text-slate-800">주 32시간 (시차출퇴근)</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">검증 기간</span>
+              <strong class="text-indigo-700 font-bold">2개월 (중단기)</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">정식 계약 시점</span>
+              <strong class="text-[#b58d3d] font-bold">2개월 후 정식계약</strong>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <p class="text-[11px] text-slate-500 line-clamp-2">2대 집중 축(KS인증·자격체계) 기반 확립 및 AI 웹 플랫폼 1차 안착</p>
+          </div>
+        </div>
+
+        <!-- PLAN 3 CARD -->
+        <div id="card-plan3" onclick="switchPlan(3)" class="luxury-card rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:shadow-lg relative border-2 border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">3안 · 전일몰입</span>
+            <span class="text-[11px] text-blue-600 font-semibold bg-blue-50 px-2 py-0.5 rounded">상근 총괄</span>
+          </div>
+          <div class="mb-4">
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#0b1324]">월 400<span class="text-base font-normal text-slate-500"> 만 원</span></div>
+            <p class="text-xs text-slate-500 mt-1">풀타임 상근 투입 · 현안 사업 전면 총괄</p>
+          </div>
+          <div class="space-y-2.5 pt-3 border-t border-slate-100 text-xs text-slate-600">
+            <div class="flex justify-between">
+              <span class="text-slate-400">근무 형태</span>
+              <strong class="text-slate-800">주 5일 전일근무제</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">근무 시간</span>
+              <strong class="text-slate-800">주 40시간 (상근)</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">검증 기간</span>
+              <strong class="text-blue-700 font-bold">3개월 (정규 로드맵)</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">정식 계약 시점</span>
+              <strong class="text-[#b58d3d] font-bold">3개월 후 정식계약 확정</strong>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <p class="text-[11px] text-slate-500 line-clamp-2">90일 통합 로드맵 전 과제 전담 실행 및 이사장 직속 사업체계 완비</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Comparative Summary Table -->
+      <div class="luxury-card rounded-2xl overflow-hidden border border-slate-200">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-[#0b1324] text-white">
+              <tr>
+                <th class="py-3 px-4 font-semibold">비교 항목</th>
+                <th class="py-3 px-4 font-semibold text-slate-200">1안 (안전형 스타트)</th>
+                <th class="py-3 px-4 font-semibold text-[#e6c989] bg-[#13223d]">2안 (균형형 가속 · 추천)</th>
+                <th class="py-3 px-4 font-semibold text-slate-200">3안 (풀타임 전일 몰입)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">초기 월 급여</td>
+                <td class="py-3 px-4 font-semibold">216만 원</td>
+                <td class="py-3 px-4 font-bold text-[#b58d3d] bg-amber-50/30">300만 원</td>
+                <td class="py-3 px-4 font-semibold">400만 원</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">근무 일수 및 형태</td>
+                <td class="py-3 px-4">주 3일 (탄력근무 / 시차출퇴근)</td>
+                <td class="py-3 px-4 font-semibold bg-amber-50/30">주 4일 (탄력근무 / 시차출퇴근)</td>
+                <td class="py-3 px-4">주 5일 (상근 전일근무제)</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">검증 및 유예 기간</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">1개월</span></td>
+                <td class="py-3 px-4 bg-amber-50/30"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">2개월</span></td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">3개월</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">정식 계약 전환 시점</td>
+                <td class="py-3 px-4 font-semibold text-emerald-700">1개월 종료 즉시 연봉협상</td>
+                <td class="py-3 px-4 font-bold text-[#b58d3d] bg-amber-50/30">2개월 종료 즉시 본계약</td>
+                <td class="py-3 px-4">3개월 로드맵 완수 후 계약</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">협회 측 리스크</td>
+                <td class="py-3 px-4 text-emerald-700 font-medium">초기 비용 리스크 사실상 Zero</td>
+                <td class="py-3 px-4 text-[#b58d3d] font-semibold bg-amber-50/30">비용 대비 최상의 가성비·진척도</td>
+                <td class="py-3 px-4">상근 인건비 집행 (확정 공수 투입)</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">실무자 측 합리성</td>
+                <td class="py-3 px-4">단기 1개월에 실력 증명 후 정식화</td>
+                <td class="py-3 px-4 font-medium bg-amber-50/30">핵심 2개 축 궤도 올리고 조기 평가</td>
+                <td class="py-3 px-4">전일제 몰입으로 협회 전 과제 리드</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Interactive Plan Detail View -->
+    <section id="details" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-[#b58d3d] uppercase">Execution Specification</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0b1324] mt-0.5">선택안별 상세 실행계획</h2>
+        </div>
+        <!-- Toggle Tabs -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-200/80 text-xs font-semibold gap-1 self-start sm:self-auto">
+          <button id="tab-btn-1" onclick="switchPlan(1)" class="px-3.5 py-1.5 rounded-lg text-slate-600 transition">1안 (월 216만)</button>
+          <button id="tab-btn-2" onclick="switchPlan(2)" class="px-3.5 py-1.5 rounded-lg text-slate-600 transition tab-btn-active">2안 (월 300만 · 추천)</button>
+          <button id="tab-btn-3" onclick="switchPlan(3)" class="px-3.5 py-1.5 rounded-lg text-slate-600 transition">3안 (월 400만)</button>
+        </div>
+      </div>
+
+      <!-- DYNAMIC CONTENT CONTAINER -->
+      <div class="luxury-card rounded-3xl p-6 sm:p-9 border border-slate-200 space-y-8">
+
+        <!-- PLAN HEADER & INTENT -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#c8a45d]/15 text-[#b58d3d] text-xs font-bold mb-2">
+              <span id="plan-badge-sub">추천 2안 상세</span>
+            </div>
+            <h3 id="plan-title" class="text-xl sm:text-2xl font-extrabold text-[#0b1324]">2안: 월 300만 원 · 주 4일 탄력근무 · 2개월 후 정식계약</h3>
+            <p id="plan-intent" class="text-slate-600 text-xs sm:text-sm mt-1">협회 재정 부담과 투입 시간의 최적 밸런스를 확보하고, 2개월 동안 2대 축(KS인증·자격체계)의 1차 실증을 완결한 뒤 정식 전환합니다.</p>
+          </div>
+          <div class="shrink-0 text-right md:border-l md:border-slate-100 md:pl-6">
+            <span class="text-xs text-slate-400 block">검증 기간 총 보수</span>
+            <span id="plan-total-cost" class="text-2xl font-extrabold text-[#0b1324]">총 600만 원 <span class="text-xs font-normal text-slate-500">(2개월)</span></span>
+            <span id="plan-next-step" class="text-xs text-emerald-600 font-semibold block mt-0.5">2개월 차 종료 시 정식 연봉계약</span>
+          </div>
+        </div>
+
+        <!-- 1. WEEKLY SCHEDULE & COMMUTE PATTERN -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#0b1324] text-white inline-flex items-center justify-center text-xs font-bold">1</span>
+            <h4 class="font-bold text-[#0b1324] text-base sm:text-lg">주간 근무 패턴 및 시차출퇴근 운영 예시</h4>
+          </div>
+          <p id="schedule-desc" class="text-xs sm:text-sm text-slate-600">주 4일(월~목) 집중 출근하며, 대중교통 혼잡 회피 및 업무 집중도 극대화를 위해 시차출퇴근(09:30~18:30)을 탄력 적용합니다.</p>
+
+          <!-- Timeline Grid -->
+          <div id="schedule-grid" class="grid grid-cols-5 gap-2 sm:gap-3 pt-2 text-center text-xs">
+            <!-- Dynamic schedule days inserted here -->
+          </div>
+        </div>
+
+        <!-- 2. COMMITMENT DELIVERABLES -->
+        <div class="space-y-4 pt-4 border-t border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#0b1324] text-white inline-flex items-center justify-center text-xs font-bold">2</span>
+            <h4 class="font-bold text-[#0b1324] text-base sm:text-lg">검증 기간 내 약속 산출물 (Commitment Deliverables)</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">추상적인 계획이 아닌, 이사장실에 서면 보고 및 즉각 결재 가능한 실물 결과물을 약정 기한 내 납품합니다.</p>
+
+          <div id="deliverables-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <!-- Dynamic deliverable cards inserted here -->
+          </div>
+        </div>
+
+        <!-- 3. CONVERSION CRITERIA & TIMELINE -->
+        <div class="space-y-4 pt-4 border-t border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#0b1324] text-white inline-flex items-center justify-center text-xs font-bold">3</span>
+            <h4 class="font-bold text-[#0b1324] text-base sm:text-lg">정식계약 전환 기준 및 프로세스</h4>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span id="conversion-tag" class="px-2.5 py-1 rounded bg-[#c8a45d]/20 text-[#b58d3d] text-xs font-bold">2개월 차 종료 시점 즉시 실행</span>
+              <span class="text-xs text-slate-500">평가 주체: KATIA 이사장 직속</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-800 block mb-1">① 산출물 충족도</span>
+                <span id="crit-1" class="text-slate-600">약정 산출물(KS인증·자격 기획서 등) 납품 완료</span>
+              </div>
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-800 block mb-1">② 사업 확장성</span>
+                <span id="crit-2" class="text-slate-600">유관기관·기업 제안 협의 진척 및 실현 가능성</span>
+              </div>
+              <div class="p-3 bg-white rounded-xl border border-slate-200">
+                <span class="font-bold text-slate-800 block mb-1">③ 정식 연봉 책정</span>
+                <span id="crit-3" class="text-slate-600">상호 검증된 신뢰 바탕 정규직 연봉 계약 체결</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: 3 Core Principles -->
+    <section id="principles" class="space-y-6 scroll-mt-20">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold tracking-widest text-[#b58d3d] uppercase">Governance Principles</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#0b1324] mt-0.5">근무조건 협의의 3대 기본 원칙</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="luxury-card rounded-2xl p-6 border border-slate-200 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-[#0b1324] text-[#e6c989] inline-flex items-center justify-center font-bold text-sm">
+            01
+          </div>
+          <h3 class="font-bold text-[#0b1324] text-base">성과 연동 조기 계약 전환</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            1안과 2안의 경우 3개월간 저임금을 유지하는 것은 지나치게 가혹하므로, <strong>1안은 1개월 후, 2안은 2개월 후</strong>에 조기 성과를 평가하여 즉시 정식 연봉 협상으로 전환합니다.
+          </p>
+        </div>
+
+        <div class="luxury-card rounded-2xl p-6 border border-slate-200 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-[#0b1324] text-[#e6c989] inline-flex items-center justify-center font-bold text-sm">
+            02
+          </div>
+          <h3 class="font-bold text-[#0b1324] text-base">상호 리스크 헷지 (Zero-Risk)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            협회는 검증되지 않은 상태에서의 고정비 누출을 차단하고, 실무자는 실제 업무 기여도와 퀄리티를 명확한 산출물로 입증할 기회를 보장받는 공정한 구조입니다.
+          </p>
+        </div>
+
+        <div class="luxury-card rounded-2xl p-6 border border-slate-200 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-[#0b1324] text-[#e6c989] inline-flex items-center justify-center font-bold text-sm">
+            03
+          </div>
+          <h3 class="font-bold text-[#0b1324] text-base">구축된 AI 자산의 협회 영구 귀속</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            초기 검증 기간 동안 구축되는 맞춤형 AI 업무 파이프라인, 프롬프트 템플릿, 데이터베이스, 공문 및 제안서 원본은 모두 협회의 고유 자산으로 이관·정착됩니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Linkage to Blueprint -->
+    <section class="space-y-4">
+      <div class="rounded-3xl bg-gradient-to-r from-[#0b1324] via-[#13223d] to-[#0b1324] text-white p-7 sm:p-9 shadow-xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <span class="text-xs font-bold text-[#e6c989] tracking-wider uppercase">Connected Blueprint</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">협회 사업 실행 청사진과 연계</h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+            본 근무조건 협의안은 앞서 수립된 <strong class="text-white">「KATIA Mobility Customization &amp; Mobility UX — AI 기반 협회 사업 실행 청사진」</strong>의 2대 집중 축 및 90일 로드맵을 성공적으로 달성하기 위한 실행 조직 체계입니다.
+          </p>
+        </div>
+        <div class="shrink-0 flex items-center gap-3">
+          <a href="blueprint.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#c8a45d] hover:bg-[#d8b672] text-[#0b1324] text-xs sm:text-sm font-bold transition shadow-md">
+            <span>사업 청사진 전체 보기</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-6 pb-12 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <p class="font-semibold text-slate-700">한국자동차튜닝산업협회 (KATIA) · 사업기획 및 정책협력 총괄</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">이사장 보고용 비공개 협의 문서 · 본 문서는 상호 검증 목적 외 무단 전재 및 유출을 금합니다.</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="blueprint.html" class="text-slate-700 hover:text-[#b58d3d] font-semibold transition">사업 청사진</a>
+        <a href="https://www.katiagroup.or.kr/" target="_blank" rel="noopener noreferrer" class="hover:text-[#b58d3d] transition">KATIA 공홈</a>
+        <a href="https://kal.ac.kr/" target="_blank" rel="noopener noreferrer" class="hover:text-[#b58d3d] transition">인재개발원</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    const PLAN_DATA = {
+      1: {
+        badgeSub: "안전형 1안 상세",
+        title: "1안: 월 216만 원 · 주 3일 탄력근무 · 1개월 후 정식계약",
+        intent: "협회의 초기 인건비 부담을 최저선으로 억제하면서, 1개월이라는 초단기 기간 내에 핵심 기획안 1건을 즉시 완결하여 역량을 증명하고 곧바로 정식 연봉 협상에 돌입합니다.",
+        totalCost: "총 216만 원",
+        costPeriod: "(1개월)",
+        nextStep: "1개월 차 종료 시 즉시 정식 연봉계약 체결",
+        scheduleDesc: "주 3일(화·수·목) 집중 현장 출근하며, 대중교통 혼잡 회피를 위해 10:00~19:00 시차출퇴근을 운영합니다. 월·금요일은 비상연락 및 온라인 모니터링 체계를 유지합니다.",
+        schedule: [
+          { day: "월요일", tag: "원격 / 자율", desc: "주간 업무 조율 및 AI 데이터 리서치", active: false },
+          { day: "화요일", tag: "현장 출근", desc: "10:00 ~ 19:00 집중 실무 및 이사장 대면 보고", active: true },
+          { day: "수요일", tag: "현장 출근", desc: "10:00 ~ 19:00 핵심 사업 기획 및 공문 초안 작업", active: true },
+          { day: "목요일", tag: "현장 출근", desc: "10:00 ~ 19:00 유관기관 협의 및 실무 완결", active: true },
+          { day: "금요일", tag: "원격 / 정리", desc: "주간 성과 정리 및 AI 파이프라인 보완", active: false }
+        ],
+        deliverables: [
+          {
+            title: "KATIA 핵심 사업 실행 청사진 최종안",
+            period: "착수 2주 차",
+            desc: "2대 집중 축(KS인증 심사원 + 모빌리티 UX 전시연출 자격증)과 웹 플랫폼 로드맵이 완벽히 포함된 이사장 결재용 종합 실행계획서 완결."
+          },
+          {
+            title: "KS 서비스 인증 1호 기업 사전진단서",
+            period: "착수 3주 차",
+            desc: "협회 회원사 1개사를 선정하여 KS 심사 규격 기준 사전 진단 체크리스트 작성 및 단체표준 제정 추진 공문 초안 작성."
+          },
+          {
+            title: "AI 에이전트 실무 업무 파이프라인 PoC",
+            period: "착수 4주 차",
+            desc: "협회 문서 작성 및 시장 조사를 10배 가속화하는 AI 워크벤치 1차 가동 프로토타입 시연 및 이사장 직속 보고 체계 안착."
+          },
+          {
+            title: "정식 계약 전환용 성과 보고서",
+            period: "1개월 말",
+            desc: "1개월간의 산출물 납품 결과와 향후 1년간의 협회 수익 창출 모델을 제시하고 정규직 연봉 계약 체결 품의 진행."
+          }
+        ],
+        conversionTag: "1개월 차 종료 시점 (초단기 30일)",
+        crit1: "청사진 확정 및 KS인증·AI PoC 3대 약속 산출물 100% 제출",
+        crit2: "실무 추진력 및 이사장 정책 방향과의 싱크로율 검증",
+        crit3: "1개월 종료 직후 지체 없이 정규직 연봉 계약(목표 5,000만 원 선) 체결"
+      },
+      2: {
+        badgeSub: "추천 2안 상세 · BEST BALANCE",
+        title: "2안: 월 300만 원 · 주 4일 탄력근무 · 2개월 후 정식계약",
+        intent: "협회 재정 부담과 투입 시간의 최적 밸런스를 확보하고, 2개월 동안 2대 축(KS인증·자격체계)의 1차 실증을 완결한 뒤 정식 전환합니다.",
+        totalCost: "총 600만 원",
+        costPeriod: "(2개월)",
+        nextStep: "2개월 차 종료 시 즉시 정식 연봉계약 체결",
+        scheduleDesc: "주 4일(월~목) 집중 출근하며, 대중교통 혼잡 회피 및 업무 집중도 극대화를 위해 시차출퇴근(09:30~18:30)을 탄력 적용합니다. 금요일은 정책 리서치 및 유관기관 네트워킹으로 활용합니다.",
+        schedule: [
+          { day: "월요일", tag: "현장 출근", desc: "09:30 ~ 18:30 주간 실무 회의 및 현안 점검", active: true },
+          { day: "화요일", tag: "현장 출근", desc: "09:30 ~ 18:30 1축 KS인증 심사원 양성사업 추진", active: true },
+          { day: "수요일", tag: "현장 출근", desc: "09:30 ~ 18:30 2축 모빌리티 UX 자격체계 개발", active: true },
+          { day: "목요일", tag: "현장 출근", desc: "09:30 ~ 18:30 AI 웹 플랫폼 연동 및 대외 제안", active: true },
+          { day: "금요일", tag: "자율 / 네트워킹", desc: "정책 리서치, 유관기관 대외 접촉 및 일정 조율", active: false }
+        ],
+        deliverables: [
+          {
+            title: "KS 서비스 인증심사원 교육과정 설계안",
+            period: "1개월 차 (30일)",
+            desc: "한국표준협회(KSA) 연계 인증심사원 교육 커리큘럼(40시간), 시험 기준 및 단체표준 제정 추진 위원회 구성안 완성."
+          },
+          {
+            title: "전시연출전문가 민간자격 승인 신청서",
+            period: "1개월 차 (30일)",
+            desc: "한국직업능력연구원 민간자격 등록용 직무분석표, 검정기준, 출제기준서 및 협회 규정 초안 완성."
+          },
+          {
+            title: "AI 기반 KATIA 업무 워크벤치 1차 오픈",
+            period: "2개월 차 (45일)",
+            desc: "협회 회원사 및 실무자가 즉시 활용 가능한 웹 기반 인터랙티브 업무 대시보드와 공문 자동화 툴 1차 공개."
+          },
+          {
+            title: "대외 파트너십 및 국비/지자체 사업 제안서 1건",
+            period: "2개월 차 (60일)",
+            desc: "모빌리티 튜닝 산업 활성화를 위한 국토부/산업부 또는 지자체 연계 시범사업 제안서 완성 및 정식계약 품의."
+          }
+        ],
+        conversionTag: "2개월 차 종료 시점 (60일)",
+        crit1: "KS인증 교육안 + 민간자격 신청서 + AI 워크벤치 1차 가동 확인",
+        crit2: "협회 대외 위상 강화 및 회원사 피드백 만족도",
+        crit3: "2개월 차 말 정규직 본계약 체결 및 장기 사업 인센티브 협의"
+      },
+      3: {
+        badgeSub: "전일몰입 3안 상세 · FULL-TIME",
+        title: "3안: 월 400만 원 · 주 5일 전일근무제 · 3개월 후 정식계약",
+        intent: "풀타임 상근 인력으로 전면 투입되어, 90일 통합 로드맵 전 과제를 직접 총괄하고 협회 전반의 업무 시스템을 완전히 혁신하여 안착시킵니다.",
+        totalCost: "총 1,200만 원",
+        costPeriod: "(3개월)",
+        nextStep: "3개월 후 90일 로드맵 완수 및 정식계약 확정",
+        scheduleDesc: "주 5일(월~금) 상근 전일제(09:00~18:00)로 근무하며, 협회 일상 행정부터 대외 기관 협상, 이사회 대응까지 총괄 책임자로서 전면 주도합니다.",
+        schedule: [
+          { day: "월요일", tag: "상근 출근", desc: "09:00 ~ 18:00 주간 전체 업무 총괄 및 이사장 브리핑", active: true },
+          { day: "화요일", tag: "상근 출근", desc: "09:00 ~ 18:00 KS인증 및 단체표준 산학연 협의회 주재", active: true },
+          { day: "수요일", tag: "상근 출근", desc: "09:00 ~ 18:00 모빌리티 UX 자격제도 직능원 인가 접수", active: true },
+          { day: "목요일", tag: "상근 출근", desc: "09:00 ~ 18:00 기업 컨소시엄 및 PBV 연계 전시 협의", active: true },
+          { day: "금요일", tag: "상근 출근", desc: "09:00 ~ 18:00 주간 결산, AI 플랫폼 고도화 및 보고", active: true }
+        ],
+        deliverables: [
+          {
+            title: "90일 통합 로드맵 마일스톤 전면 완수",
+            period: "Day 01 ~ Day 90",
+            desc: "Day 01-30 세부설계, Day 31-60 관계기관 접수, Day 61-90 제도 공고 및 시범사업 런칭까지 3단계 마일스톤 전면 실행."
+          },
+          {
+            title: "국가공인 승격 대비 단체표준/자격 인가 완료",
+            period: "Day 60",
+            desc: "KS 서비스 인증심사원 제도 및 전시연출전문가 민간자격 법적 요건 구비 및 직능원 정식 신청 접수 완료."
+          },
+          {
+            title: "PBV 및 모빌리티 UX 전시 컨소시엄 협약",
+            period: "Day 75",
+            desc: "주요 특장·튜닝 제조사 및 모빌리티 IT 기업 5개사 이상 업무협약(MOU) 체결 및 공동 추진체계 구성."
+          },
+          {
+            title: "협회 완전 자립형 AI 운영 시스템 구축",
+            period: "Day 90",
+            desc: "협회 전반의 공문, 민원, 서류 검토가 AI 에이전트로 상시 가동되는 차세대 협회 운영체계 완성 및 정식 보고."
+          }
+        ],
+        conversionTag: "3개월 차 종료 시점 (90일)",
+        crit1: "90일 로드맵 종합 달성률 90% 이상 달성",
+        crit2: "회원사 확대 및 신규 수익 모델(교육·자격비) 가시화",
+        crit3: "정규 임원/총괄 직책 및 성과급 연동 연봉 정식 확정"
+      }
+    };
+
+    let currentPlan = 2;
+
+    function switchPlan(planNum) {
+      currentPlan = planNum;
+      const data = PLAN_DATA[planNum];
+
+      // Update Card Styles
+      [1, 2, 3].forEach(num => {
+        const card = document.getElementById(`card-plan${num}`);
+        const tabBtn = document.getElementById(`tab-btn-${num}`);
+        if (num === planNum) {
+          card.classList.add('card-active');
+          tabBtn.classList.add('tab-btn-active');
+        } else {
+          card.classList.remove('card-active');
+          tabBtn.classList.remove('tab-btn-active');
+        }
+      });
+
+      // Update Header Text
+      document.getElementById('plan-badge-sub').innerText = data.badgeSub;
+      document.getElementById('plan-title').innerText = data.title;
+      document.getElementById('plan-intent').innerText = data.intent;
+      document.getElementById('plan-total-cost').innerHTML = `${data.totalCost} <span class="text-xs font-normal text-slate-500">${data.costPeriod}</span>`;
+      document.getElementById('plan-next-step').innerText = data.nextStep;
+      document.getElementById('schedule-desc').innerText = data.scheduleDesc;
+
+      // Update Schedule Grid
+      const grid = document.getElementById('schedule-grid');
+      grid.innerHTML = '';
+      data.schedule.forEach(item => {
+        const col = document.createElement('div');
+        col.className = `p-3 rounded-2xl border transition-all ${item.active ? 'bg-[#0b1324] text-white border-slate-700 shadow-md' : 'bg-slate-50 text-slate-500 border-slate-200'}`;
+        col.innerHTML = `
+          <span class="block font-bold text-xs sm:text-sm ${item.active ? 'text-[#e6c989]' : 'text-slate-700'}">${item.day}</span>
+          <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-semibold ${item.active ? 'bg-white/10 text-slate-200' : 'bg-slate-200/70 text-slate-600'}">${item.tag}</span>
+          <p class="text-[11px] mt-2 line-clamp-3 ${item.active ? 'text-slate-300' : 'text-slate-500'}">${item.desc}</p>
+        `;
+        grid.appendChild(col);
+      });
+
+      // Update Deliverables
+      const delivContainer = document.getElementById('deliverables-container');
+      delivContainer.innerHTML = '';
+      data.deliverables.forEach((item, idx) => {
+        const box = document.createElement('div');
+        box.className = 'p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1.5';
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-900 text-sm">${item.title}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#c8a45d]/15 text-[#b58d3d] shrink-0">${item.period}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+        `;
+        delivContainer.appendChild(box);
+      });
+
+      // Update Conversion Criteria
+      document.getElementById('conversion-tag').innerText = data.conversionTag;
+      document.getElementById('crit-1').innerText = data.crit1;
+      document.getElementById('crit-2').innerText = data.crit2;
+      document.getElementById('crit-3').innerText = data.crit3;
+    }
+
+    // Initialize with Plan 2
+    document.addEventListener('DOMContentLoaded', () => {
+      switchPlan(2);
+      document.getElementById('btn-print').addEventListener('click', () => {
+        window.print();
+      });
+    });
+  </script>
+</body>
+</html>
