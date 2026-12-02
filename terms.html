@@ -124,7 +124,7 @@
           <span class="text-xs font-bold tracking-widest text-[#b58d3d] uppercase">Comparison Matrix</span>
           <h2 class="text-xl sm:text-2xl font-bold text-[#0b1324] mt-0.5">3개 협의안 종합 비교</h2>
         </div>
-        <p class="text-xs text-slate-500">카드를 클릭하면 아래 상세 실행계획과 산출물이 자동으로 전환됩니다.</p>
+        <p class="text-xs text-slate-500">카드를 클릭하면 아래 상세 실행계획이 자동으로 전환됩니다.</p>
       </div>
 
       <!-- 3 Interactive Cards -->
@@ -337,23 +337,10 @@
           </div>
         </div>
 
-        <!-- 2. COMMITMENT DELIVERABLES -->
+        <!-- 2. CONVERSION CRITERIA & TIMELINE -->
         <div class="space-y-4 pt-4 border-t border-slate-100">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-[#0b1324] text-white inline-flex items-center justify-center text-xs font-bold">2</span>
-            <h4 class="font-bold text-[#0b1324] text-base sm:text-lg">검증 기간 내 약속 산출물 (Commitment Deliverables)</h4>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600">추상적인 계획이 아닌, 이사장실에 서면 보고 및 즉각 결재 가능한 실물 결과물을 약정 기한 내 납품합니다.</p>
-
-          <div id="deliverables-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-            <!-- Dynamic deliverable cards inserted here -->
-          </div>
-        </div>
-
-        <!-- 3. CONVERSION CRITERIA & TIMELINE -->
-        <div class="space-y-4 pt-4 border-t border-slate-100">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-[#0b1324] text-white inline-flex items-center justify-center text-xs font-bold">3</span>
             <h4 class="font-bold text-[#0b1324] text-base sm:text-lg">정식계약 전환 기준 및 프로세스</h4>
           </div>
 
@@ -626,22 +613,6 @@
           <p class="text-[11px] mt-2 line-clamp-3 ${item.active ? 'text-slate-300' : 'text-slate-500'}">${item.desc}</p>
         `;
         grid.appendChild(col);
-      });
-
-      // Update Deliverables
-      const delivContainer = document.getElementById('deliverables-container');
-      delivContainer.innerHTML = '';
-      data.deliverables.forEach((item, idx) => {
-        const box = document.createElement('div');
-        box.className = 'p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1.5';
-        box.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-slate-900 text-sm">${item.title}</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#c8a45d]/15 text-[#b58d3d] shrink-0">${item.period}</span>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
-        `;
-        delivContainer.appendChild(box);
       });
 
       // Update Conversion Criteria
