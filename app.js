@@ -48,7 +48,7 @@
     if (saved?.schema === 1 && Array.isArray(saved.tasks) && Array.isArray(saved.drafts)) data = saved;
   } catch { persistence = false; }
   let view = pageFromHash();
-  let filters = { query: '', project: '', status: '', scope: '' };
+  let filters = { query: '', project: projectFromHash() ?? '', status: '', scope: '' };
   let resourceQuery = '';
   let modalTrigger;
   let noticeTimer;
@@ -71,8 +71,14 @@
     notify(persistence ? message : `${message} 현재 탭에서만 유지됩니다.`);
   }
   function pageFromHash() {
-    const next = location.hash.slice(1);
+    const [next] = location.hash.slice(1).split('?');
     return Object.hasOwn(pages, next) ? next : 'overview';
+  }
+  function projectFromHash(hash = location.hash) {
+    const [page, query] = hash.slice(1).split('?');
+    if (page !== 'tasks' || query === undefined) return null;
+    const project = new URLSearchParams(query).get('project');
+    return K.projects.some(item => item.id === project) ? project : '';
   }
   function navigate(page) {
     menuOpen = false;
@@ -92,7 +98,7 @@
   function renderNav() {
     document.getElementById('navigation').classList.toggle('is-open', menuOpen);
     document.getElementById('navigation').innerHTML = `<a href="#overview" class="brand" aria-label="KATIA 업무 현황"><span class="logo">K</span><span><strong>KATIA</strong><small>업무 워크벤치</small></span></a>
-      <nav aria-label="주요 메뉴"><p class="rail-label">워크스페이스</p>${Object.entries(pages).map(([id, [name, image]]) => `<a href="#${id}"${id === view ? ' aria-current="page"' : ''}>${icon(image)}<span>${name}</span>${id === view ? '<i aria-hidden="true"></i>' : ''}</a>`).join('')}</nav>
+      <nav aria-label="주요 메뉴"><p class="rail-label">워크스페이스</p>${Object.entries(pages).map(([id, [name, image]]) => `<a href="#${id}"${id === view ? ' aria-current="page"' : ''}>${icon(image)}<span>${name}</span>${id === view ? '<i aria-hidden="true"></i>' : ''}</a>`).join('')}<a href="business.html">${icon('flag')}<span>사업별 실행 브리핑</span></a></nav>
       <div class="rail-bottom"><span class="rail-label">프로토타입</span><div class="workspace-pill"><span class="workspace-icon">${icon('shield', 17)}</span><span><b>샘플 워크스페이스</b><small>${persistence ? '이 브라우저에 저장' : '현재 탭에 저장'}</small></span></div></div>`;
     document.getElementById('topbar').innerHTML = `<div class="breadcrumbs"><button type="button" data-action="menu" class="icon-button mobile-menu" aria-label="메뉴" aria-expanded="${menuOpen}" aria-controls="navigation">${icon('menu')}</button><span>워크스페이스</span>${icon('arrow', 13)}<strong>${pages[view][0]}</strong></div><div class="bar-actions"><button type="button" class="search-trigger" data-action="search" aria-label="업무 검색">${icon('search', 17)}<span>업무 검색</span><kbd>/</kbd></button>${action('create', '새 업무', 'plus', true)}</div>`;
   }
@@ -117,7 +123,7 @@
     return `<section class="intro"><div><div class="eyebrow">샘플 워크스페이스</div><h1>업무 현황</h1><p>처리할 일과 사업별 진척을 한눈에 확인하세요.</p></div><span class="date-pill">${icon('calendar', 17)}${safe(todayLabel)}</span></section>
       <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><span class="hero-label">${icon('bolt', 15)} 오늘의 운영 브리핑</span><h2 id="hero-title">${m.late ? `기한을 넘긴 업무 ${m.late}건` : '기한을 넘긴 업무가 없습니다'}</h2><p>${m.review ? `검토 대기 ${m.review}건을 확인하고 다음 조치를 정리하세요.` : '다음 기한과 우선순위를 확인하세요.'}</p><div class="hero-actions">${action('metric', '우선 업무 보기', 'list', false, 'data-scope="' + (m.late ? 'late' : 'open') + '"')}${action('report', '주간 보고 만들기', 'file')}</div></div><div class="hero-progress"><div class="ring" style="--value:${m.progress}%"><span>${m.progress}<small>%</small></span></div><div><strong>전체 완료율</strong><span>${m.done} / ${data.tasks.length}건 완료</span></div></div></section>
       <section class="stats" aria-label="업무 지표">${summaryCard('미완료 업무',m.open,'건','전체 사업 기준','list','blue','open')}${summaryCard('기한 초과',m.late,'건','즉시 확인이 필요한 업무','clock','orange','late')}${summaryCard('검토 대기',m.review,'건','담당자 확인이 필요한 업무','shield','purple','review')}${summaryCard('기록된 절감 시간',m.saved,'분','완료 업무의 입력값 합계','bolt','teal','done')}</section>
-      <div class="overview-grid"><section class="panel">${cardHead('우선 업무', '미완료 업무를 기한과 우선순위로 정렬합니다.', '<a class="subtle-link" href="#tasks">전체 업무</a>')}${taskRows(queue)}</section><section class="panel">${cardHead('사업별 진척', '7개 사업의 완료 현황입니다.')}${projectCards()}</section></div>`;
+      <div class="overview-grid"><section class="panel">${cardHead('우선 업무', '미완료 업무를 기한과 우선순위로 정렬합니다.', '<a class="subtle-link" href="#tasks">전체 업무</a>')}${taskRows(queue)}</section><section class="panel">${cardHead('사업별 진척', '7개 사업의 완료 현황입니다.', '<a class="subtle-link" href="business.html">실행안 보기</a>')}${projectCards()}</section></div>`;
   }
   function heading(title, subtitle, controls = '') {
     return `<section class="intro"><div><h1>${title}</h1><p>${subtitle}</p></div><div class="section-actions">${controls}</div></section>`;
@@ -325,9 +331,14 @@
     event.preventDefault();
     main.focus();
   });
-  window.addEventListener('hashchange', () => {
+  window.addEventListener('hashchange', event => {
     const next = pageFromHash();
-    if (next === view && !pendingView) return;
+    const routeProject = projectFromHash();
+    const previousProject = projectFromHash(new URL(event.oldURL).hash);
+    if (next === view && !pendingView && routeProject === previousProject) return;
+    if (routeProject !== null || (next === 'tasks' && previousProject !== null && !pendingView)) {
+      filters = { query: '', project: routeProject ?? '', status: '', scope: '' };
+    }
     if (dialog.open) dialog.close();
     menuOpen = false; view = next; render(); window.scrollTo(0,0);
     if (pendingView === 'search' && view === 'tasks') document.getElementById('task-search').focus();
