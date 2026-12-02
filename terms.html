@@ -147,7 +147,7 @@
             </div>
             <div class="flex justify-between">
               <span class="text-slate-400">근무 시간</span>
-              <strong class="text-slate-800">주 24시간 (시차출퇴근)</strong>
+              <strong class="text-slate-800">주 24시간 (08:00~19:00 중 일 8시간)</strong>
             </div>
             <div class="flex justify-between">
               <span class="text-slate-400">검증 기간</span>
@@ -183,7 +183,7 @@
             </div>
             <div class="flex justify-between">
               <span class="text-slate-400">근무 시간</span>
-              <strong class="text-slate-800">주 32시간 (시차출퇴근)</strong>
+              <strong class="text-slate-800">주 32시간 (08:00~19:00 중 일 8시간)</strong>
             </div>
             <div class="flex justify-between">
               <span class="text-slate-400">검증 기간</span>
@@ -255,8 +255,8 @@
               </tr>
               <tr class="hover:bg-slate-50/70">
                 <td class="py-3 px-4 font-bold text-slate-900 bg-slate-50/50">근무 일수 및 형태</td>
-                <td class="py-3 px-4">주 3일 (탄력근무 / 시차출퇴근)</td>
-                <td class="py-3 px-4 font-semibold bg-amber-50/30">주 4일 (탄력근무 / 시차출퇴근)</td>
+                <td class="py-3 px-4">주 3일 (08:00~19:00 중 8시간 탄력근무)</td>
+                <td class="py-3 px-4 font-semibold bg-amber-50/30">주 4일 (08:00~19:00 중 8시간 탄력근무)</td>
                 <td class="py-3 px-4">주 5일 (상근 전일근무제)</td>
               </tr>
               <tr class="hover:bg-slate-50/70">
@@ -329,7 +329,7 @@
             <span class="w-6 h-6 rounded-full bg-[#0b1324] text-white inline-flex items-center justify-center text-xs font-bold">1</span>
             <h4 class="font-bold text-[#0b1324] text-base sm:text-lg">주간 근무 패턴 및 시차출퇴근 운영 예시</h4>
           </div>
-          <p id="schedule-desc" class="text-xs sm:text-sm text-slate-600">주 4일(월~목) 집중 출근하며, 대중교통 혼잡 회피 및 업무 집중도 극대화를 위해 시차출퇴근(09:30~18:30)을 탄력 적용합니다.</p>
+          <p id="schedule-desc" class="text-xs sm:text-sm text-slate-600">주 4일(월~목) 집중 출근하며, 08:00~19:00 탄력근무 범위 내에서 1일 8시간을 유동적으로 운영합니다.</p>
 
           <!-- Timeline Grid -->
           <div id="schedule-grid" class="grid grid-cols-5 gap-2 sm:gap-3 pt-2 text-center text-xs">
@@ -453,12 +453,12 @@
         totalCost: "총 216만 원",
         costPeriod: "(1개월)",
         nextStep: "1개월 차 종료 시 즉시 정식 연봉계약 체결",
-        scheduleDesc: "주 3일(화·수·목) 집중 현장 출근하며, 대중교통 혼잡 회피를 위해 10:00~19:00 시차출퇴근을 운영합니다. 월·금요일은 비상연락 및 온라인 모니터링 체계를 유지합니다.",
+        scheduleDesc: "주 3일(화·수·목) 집중 현장 출근하며, 08:00~19:00 탄력근무 범위 내에서 1일 8시간을 유동적으로 운영합니다. 월·금요일은 비상연락 및 온라인 모니터링 체계를 유지합니다.",
         schedule: [
           { day: "월요일", tag: "원격 / 자율", desc: "주간 업무 조율 및 AI 데이터 리서치", active: false },
-          { day: "화요일", tag: "현장 출근", desc: "10:00 ~ 19:00 집중 실무 및 이사장 대면 보고", active: true },
-          { day: "수요일", tag: "현장 출근", desc: "10:00 ~ 19:00 핵심 사업 기획 및 공문 초안 작업", active: true },
-          { day: "목요일", tag: "현장 출근", desc: "10:00 ~ 19:00 유관기관 협의 및 실무 완결", active: true },
+          { day: "화요일", tag: "현장 출근", desc: "08:00~19:00 중 8시간 · 집중 실무 및 이사장 대면 보고", active: true },
+          { day: "수요일", tag: "현장 출근", desc: "08:00~19:00 중 8시간 · 핵심 사업 기획 및 공문 초안 작업", active: true },
+          { day: "목요일", tag: "현장 출근", desc: "08:00~19:00 중 8시간 · 유관기관 협의 및 실무 완결", active: true },
           { day: "금요일", tag: "원격 / 정리", desc: "주간 성과 정리 및 AI 파이프라인 보완", active: false }
         ],
         deliverables: [
@@ -495,13 +495,13 @@
         totalCost: "총 600만 원",
         costPeriod: "(2개월)",
         nextStep: "2개월 차 종료 시 즉시 정식 연봉계약 체결",
-        scheduleDesc: "주 4일(월~목) 집중 출근하며, 대중교통 혼잡 회피 및 업무 집중도 극대화를 위해 시차출퇴근(09:30~18:30)을 탄력 적용합니다. 금요일은 정책 리서치 및 유관기관 네트워킹으로 활용합니다.",
+        scheduleDesc: "주 4일(월~목) 집중 출근하며, 08:00~19:00 탄력근무 범위 내에서 1일 8시간을 유동적으로 운영합니다. 금요일은 정책 리서치 및 유관기관 네트워킹으로 활용합니다.",
         schedule: [
-          { day: "월요일", tag: "현장 출근", desc: "09:30 ~ 18:30 주간 실무 회의 및 현안 점검", active: true },
-          { day: "화요일", tag: "현장 출근", desc: "09:30 ~ 18:30 1축 KS인증 심사원 양성사업 추진", active: true },
-          { day: "수요일", tag: "현장 출근", desc: "09:30 ~ 18:30 2축 모빌리티 UX 자격체계 개발", active: true },
-          { day: "목요일", tag: "현장 출근", desc: "09:30 ~ 18:30 AI 웹 플랫폼 연동 및 대외 제안", active: true },
-          { day: "금요일", tag: "자율 / 네트워킹", desc: "정책 리서치, 유관기관 대외 접촉 및 일정 조율", active: false }
+          { day: "월요일", tag: "현장 출근", desc: "08:00~19:00 중 8시간 · 주간 실무 회의 및 현안 점검", active: true },
+          { day: "화요일", tag: "현장 출근", desc: "08:00~19:00 중 8시간 · 1축 KS인증 심사원 양성사업 추진", active: true },
+          { day: "수요일", tag: "현장 출근", desc: "08:00~19:00 중 8시간 · 2축 모빌리티 UX 자격체계 개발", active: true },
+          { day: "목요일", tag: "현장 출근", desc: "08:00~19:00 중 8시간 · AI 웹 플랫폼 연동 및 대외 제안", active: true },
+          { day: "금요일", tag: "유연 / 네트워킹", desc: "정책 리서치, 유관기관 대외 접촉 및 일정 조율", active: false }
         ],
         deliverables: [
           {
