@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#182746">
-  <meta name="description" content="사업별 실행 업무와 기한, 초안 검토, 주간 보고를 한 곳에서 관리하는 KATIA 업무 프로토타입.">
-  <title>KATIA 업무 워크벤치</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="core.js"></script>
-  <script defer src="app.js"></script>
+  <meta name="robots" content="noindex, nofollow">
+  <title>점검 중</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: #182746; color: #f4efe4;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+    .panel { text-align: center; padding: 48px 28px; max-width: 520px; }
+    .rule { width: 48px; height: 2px; background: #c8a96a; margin: 0 auto 28px; }
+    h1 { font-size: 20px; letter-spacing: .28em; font-weight: 600; margin: 0 0 16px; }
+    p { font-size: 14px; line-height: 1.8; color: rgba(244,239,228,.66); margin: 0; }
+  </style>
 </head>
 <body>
-  <a class="skip" href="#main">본문으로 건너뛰기</a>
-  <div class="shell">
-    <aside class="rail" id="navigation"></aside>
-    <div class="workspace">
-      <header class="topbar" id="topbar"></header>
-      <main id="main" tabindex="-1"><noscript>이 대시보드를 이용하려면 JavaScript를 켜 주세요.</noscript></main>
-    </div>
+  <div class="panel">
+    <div class="rule"></div>
+    <h1>점검 중</h1>
+    <p>현재 문서 점검 중입니다.<br>잠시 후 다시 확인해 주세요.</p>
   </div>
-  <dialog id="editor" aria-labelledby="dialog-title"></dialog>
-  <div id="notification" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
